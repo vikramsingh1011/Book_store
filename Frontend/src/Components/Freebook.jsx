@@ -3,14 +3,35 @@ import React from "react";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
+import axios from "axios";
+
 import Slider from "react-slick";
 
-import list from "../data/list.json"
+// import list from "../data/list.json"
 import Cards from "./Cards";
+import { useState } from "react";
+import { useEffect } from "react";
 
 const Freebook = () => {
+    const [books, setBooks] = useState([]); // ✅ state properly set
 
-const filterdata = list.filter((data)=>data.category==="free")
+  useEffect(() => {
+    const getBooks = async () => {
+      try {
+        const res = await axios.get("http://localhost:3000/books");
+        console.log(res.data);
+        const data = res.data.filter((data)=>data.category==="free")
+       console.log( setBooks(data))
+
+      } catch (error) {
+        console.error("Error fetching books:", error);
+      }
+    };
+
+    getBooks();
+  }, []);
+
+// const data = list.filter((data)=>data.category==="free")
 // console.log(filterdata)
 
   var settings = {
@@ -62,7 +83,7 @@ const filterdata = list.filter((data)=>data.category==="free")
       
       <div>
         <Slider {...settings}>
-          {filterdata.map((item)=>(
+          {books.map((item)=>(
             <Cards item={item} key={item.id}/>
           ))}
         </Slider>

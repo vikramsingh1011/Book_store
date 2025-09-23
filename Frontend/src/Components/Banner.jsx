@@ -19,7 +19,7 @@ const Banner = () => {
           </p>
 
           {/* Email Input */}
-          <label className="input w-full bg-white border border-black rounded-md flex items-center gap-2 px-2 py-1 focus-within:ring-2 focus-within:ring-pink-400">
+          <label className="input w-50px bg-white border border-black rounded-md flex items-center gap-2 px-2 py-1 focus-within:ring-2 focus-within:ring-pink-400">
             <input
               className="bg-white outline-none w-full"
               type="email"
